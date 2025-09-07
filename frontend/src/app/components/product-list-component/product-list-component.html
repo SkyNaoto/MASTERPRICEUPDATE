@@ -1,0 +1,49 @@
+<h2>商品一覧</h2>
+<table border="1">
+  <thead>
+    <tr>
+      <th>名前</th>
+      <th>カテゴリ</th>
+      <th>仕入れ値</th>
+      <th>売値</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products(); track product.id) {
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category }}</td>
+        <td>
+          @if (editProductId() === product.id) {
+            <input type="number" [(ngModel)]="editedProduct().cost" />
+          } @else {
+            {{ product.cost }}
+          }
+        </td>
+        <td>
+          @if (editProductId() === product.id) {
+            <input type="number" [(ngModel)]="editedProduct().price" />
+          } @else {
+            {{ product.price }}
+          }
+        </td>
+        <td>
+          @if (editProductId() === product.id) {
+            <button (click)="saveEdit()">保存</button>
+            <button (click)="cancelEdit()">キャンセル</button>
+          } @else {
+            <button (click)="startEdit(product)">編集</button>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h3>新規商品追加</h3>
+<input placeholder="商品名" [(ngModel)]="newProduct().name" />
+<input placeholder="カテゴリ" [(ngModel)]="newProduct().category" />
+<input placeholder="仕入れ値" type="number" [(ngModel)]="newProduct().cost" />
+<input placeholder="売値" type="number" [(ngModel)]="newProduct().price" />
+<button (click)="addNewProduct()">追加</button>
